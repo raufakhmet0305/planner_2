@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DailyPlanner — личный планировщик дня">
+    <title>DailyPlanner — Мой день</title>
+
+    <!-- Подключение CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- БОКОВАЯ ПАНЕЛЬ -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <h2>DailyPlanner</h2>
+            </div>
+
+            <nav class="navigation">
+                <p class="nav-title">МЕНЮ</p>
+
+                <a href="#" class="nav-link active" data-page="day">
+                    <span>☀</span> Мой день
+                </a>
+
+                <a href="#" class="nav-link" data-page="calendar">
+                    <span>▦</span> Календарь
+                </a>
+
+                <a href="#" class="nav-link" data-page="goals">
+                    <span>◎</span> Мои цели
+                </a>
+
+                <a href="#" class="nav-link" data-page="statistics">
+                    <span>▥</span> Статистика
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="user-info">
+                    <div class="user-avatar">R</div>
+                    <div>
+                        <h4>Мой профиль</h4>
+                        <p>Личный планировщик</p>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <main class="main-content">
+
+            <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+            <header class="header">
+
+                <div class="header-date">
+                    <p id="current-date">Загрузка даты...</p>
+                    <h1>Мой день</h1>
+                    <p class="header-subtitle">
+                        Планируй свой день и достигай целей.
+                    </p>
+                </div>
+
+                <div class="header-actions">
+                    <button id="today-btn" class="secondary-btn">
+                        Сегодня
+                    </button>
+
+                    <button id="theme-btn" class="secondary-btn">
+                        ☾ Тёмная тема
+                    </button>
+                </div>
+
+            </header>
+
+
+            <!-- СТАТИСТИКА -->
+            <section class="statistics">
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <p>Всего задач</p>
+                        <span>▤</span>
+                    </div>
+                    <h2 id="total-tasks">0</h2>
+                    <p class="stat-description">Запланировано на день</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <p>Выполнено</p>
+                        <span>✓</span>
+                    </div>
+                    <h2 id="completed-tasks">0</h2>
+                    <p class="stat-description">Завершённые задачи</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <p>Продуктивность</p>
+                        <span>↗</span>
+                    </div>
+                    <h2 id="productivity">0%</h2>
+                    <div class="progress-bar">
+                        <div id="productivity-bar" class="progress-fill"></div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ВЫБОР ДАТЫ -->
+            <section class="date-navigation">
+
+                <button id="prev-day-btn" class="date-arrow">
+                    ←
+                </button>
+
+                <div class="selected-date">
+                    <h3 id="selected-date">Сегодня</h3>
+                </div>
+
+                <button id="next-day-btn" class="date-arrow">
+                    →
+                </button>
+
+            </section>
+
+
+            <!-- РАСПИСАНИЕ -->
+            <section class="schedule-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Расписание</h2>
+                        <p>Твой день по часам</p>
+                    </div>
+
+                    <button id="add-task-btn" class="primary-btn">
+                        + Добавить задачу
+                    </button>
+
+                </div>
+
+                <div id="schedule-list" class="schedule-list">
+
+                    <!-- Задачи будут добавляться через JavaScript -->
+
+                    <div class="empty-state">
+                        <span>◷</span>
+                        <h3>Пока нет задач</h3>
+                        <p>Добавь первую задачу и начни планировать день.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- НИЖНИЕ БЛОКИ -->
+            <section class="bottom-sections">
+
+
+                <!-- ЦЕЛИ -->
+                <div class="goals-section">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Цели на день</h2>
+                            <p>Главные задачи, которые нужно выполнить</p>
+                        </div>
+                    </div>
+
+                    <div id="goals-list">
+                        <!-- Цели будут добавляться через JavaScript -->
+                    </div>
+
+                    <button id="add-goal-btn" class="secondary-btn">
+                        + Добавить цель
+                    </button>
+
+                </div>
+
+
+                <!-- ЗАМЕТКИ -->
+                <div class="notes-section">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Заметки</h2>
+                            <p>Не забудь записать важное</p>
+                        </div>
+                    </div>
+
+                    <textarea
+                        id="daily-notes"
+                        placeholder="Запиши свои мысли, идеи и заметки..."
+                    ></textarea>
+
+                </div>
+
+            </section>
+
+
+            <!-- ФОРМА ДОБАВЛЕНИЯ ЗАДАЧИ -->
+            <div id="task-modal" class="modal hidden">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h2 id="task-modal-title">Новая задача</h2>
+
+                        <button id="close-modal-btn" class="close-btn">
+                            ×
+                        </button>
+                    </div>
+
+                    <form id="task-form">
+
+                        <input type="hidden" id="task-id">
+
+                        <label for="task-title">Название задачи</label>
+                        <input
+                            type="text"
+                            id="task-title"
+                            placeholder="Например: Тренировка"
+                            required
+                        >
+
+                        <div class="form-row">
+
+                            <div>
+                                <label for="task-start">Начало</label>
+                                <input
+                                    type="time"
+                                    id="task-start"
+                                    required
+                                >
+                            </div>
+
+                            <div>
+                                <label for="task-end">Окончание</label>
+                                <input
+                                    type="time"
+                                    id="task-end"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <label for="task-category">Категория</label>
+                        <select id="task-category">
+                            <option value="work">Работа</option>
+                            <option value="study">Учёба</option>
+                            <option value="sport">Спорт</option>
+                            <option value="personal">Личное</option>
+                            <option value="rest">Отдых</option>
+                        </select>
+
+                        <label for="task-description">Описание</label>
+                        <textarea
+                            id="task-description"
+                            placeholder="Дополнительная информация..."
+                        ></textarea>
+
+                        <button type="submit" class="primary-btn">
+                            Сохранить задачу
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- ФОРМА ДОБАВЛЕНИЯ ЦЕЛИ -->
+            <div id="goal-modal" class="modal hidden">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h2>Новая цель</h2>
+
+                        <button id="close-goal-modal-btn" class="close-btn">
+                            ×
+                        </button>
+                    </div>
+
+                    <form id="goal-form">
+
+                        <label for="goal-title">Название цели</label>
+
+                        <input
+                            type="text"
+                            id="goal-title"
+                            placeholder="Например: Прочитать 20 страниц"
+                            required
+                        >
+
+                        <button type="submit" class="primary-btn">
+                            Добавить цель
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- ПОДВАЛ -->
+            <footer class="footer">
+                <p>DailyPlanner © 2026</p>
+                <p>Организуй свой день. Достигай большего.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ПОДКЛЮЧЕНИЕ JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
